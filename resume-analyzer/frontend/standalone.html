@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>OfferForge · 铸职工坊</title>
+<style>
+:root{--bg:#0f0b1a;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--text:#f8f7ff;--sub:#b8b5d0;--muted:#6e6b8a;--brand:#6366f1;--glow:rgba(99,102,241,0.25);--grad:linear-gradient(135deg,#6366f1,#8b5cf6,#a78bfa);--r:16px;--font:'Inter','Noto Sans SC',sans-serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(140px);opacity:0.25}
+.bg-orb:nth-child(1){width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,0.5),transparent 70%);top:-250px;right:-150px;animation:float 22s infinite}
+.bg-orb:nth-child(2){width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.45),transparent 70%);bottom:-200px;left:-100px;animation:float 26s infinite -8s}
+.bg-orb:nth-child(3){width:450px;height:450px;background:radial-gradient(circle,rgba(236,72,153,0.3),transparent 70%);top:40%;left:55%;animation:float 30s infinite -16s}
+@keyframes float{0%,100%{transform:translate(0,0)scale(1)}25%{transform:translate(60px,-50px)scale(1.06)}50%{transform:translate(-40px,40px)scale(0.94)}75%{transform:translate(-60px,-30px)scale(1.03)}}
+.header{position:sticky;top:0;z-index:100;backdrop-filter:blur(40px);background:rgba(15,11,26,0.65);border-bottom:1px solid var(--border);padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:36px;height:36px}
+.logo-text{font-size:1.35rem;font-weight:900}.logo-accent{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:0.7rem;font-weight:600;color:var(--muted);background:rgba(255,255,255,0.05);padding:2px 8px;border-radius:6px}
+main{max-width:1200px;margin:0 auto;padding:36px 28px 80px}
+.nav-tabs{display:flex;gap:4px;background:rgba(255,255,255,0.03);border-radius:var(--r);padding:4px}
+.nav-tab{display:flex;align-items:center;gap:8px;padding:9px 22px;border:none;background:transparent;color:var(--sub);font-family:var(--font);font-size:0.88rem;font-weight:600;border-radius:12px;cursor:pointer;transition:all .2s}
+.nav-tab:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.nav-tab.active{color:#fff;background:var(--grad);box-shadow:0 4px 20px var(--glow)}
+.tab{display:none}.tab.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);backdrop-filter:blur(30px);border:1px solid var(--border);border-radius:var(--r);padding:36px;transition:all .35s ease;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent)}
+.card:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 26px;border:none;background:var(--grad);color:#fff;font-family:var(--font);font-size:0.9rem;font-weight:700;border-radius:10px;cursor:pointer;transition:all .3s ease;box-shadow:0 4px 18px var(--glow)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(99,102,241,0.4)}
+.btn:disabled{opacity:0.45;cursor:not-allowed;transform:none}
+.btn-o{background:var(--card);border:1px solid var(--border);box-shadow:none;font-weight:600}
+.btn-lg{padding:15px 40px;font-size:1rem}
+.input{width:100%;padding:13px 18px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text);font-family:var(--font);font-size:0.95rem;border-radius:10px;outline:none;transition:all .2s}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--glow)}
+.input::placeholder{color:var(--muted)}
+textarea.input{resize:vertical;min-height:80px}
+.loading{position:fixed;inset:0;background:rgba(15,11,26,0.8);backdrop-filter:blur(12px);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.spinner{width:50px;height:50px;border:3px solid rgba(255,255,255,0.06);border-top-color:var(--brand);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;top:84px;right:28px;z-index:1000;padding:15px 22px;border-radius:10px;font-size:0.9rem;font-weight:600;backdrop-filter:blur(30px);animation:toastIn .3s ease,toastOut .3s ease 3.7s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateX(120px)}}
+.toast-ok{background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(255,255,255,0.08)}
+.toast-err{background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(255,255,255,0.08)}
+footer{text-align:center;padding:36px;color:var(--muted);font-size:0.84rem;border-top:1px solid var(--border)}
+.modes{display:flex;gap:12px;justify-content:center;margin-bottom:8px}
+.mode-btn{padding:15px 32px;border:1px solid var(--border);background:var(--card);color:var(--sub);font-family:var(--font);font-size:0.95rem;font-weight:700;border-radius:var(--r);cursor:pointer;transition:all .3s}
+.mode-btn:hover{border-color:var(--brand)}
+.mode-btn.on{border-color:var(--brand);background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(139,92,246,0.12));color:#fff;box-shadow:0 0 25px var(--glow)}
+.career-tags{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.career-tag{padding:11px 22px;border:1px solid var(--border);background:var(--card);color:var(--sub);font-family:var(--font);font-size:0.9rem;font-weight:600;border-radius:24px;cursor:pointer;transition:all .3s}
+.career-tag:hover,.career-tag.sel{border-color:var(--brand);color:#fff;background:rgba(99,102,241,0.2);box-shadow:0 0 18px var(--glow)}
+.step{display:none}.step.active{display:block;animation:fadeIn .4s ease}
+.step-title{font-size:1.4rem;font-weight:900;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.step-desc{color:var(--muted);margin-bottom:22px}
+.gen-resume{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:var(--r);padding:36px;line-height:1.85;white-space:pre-wrap;margin:16px 0}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.filters span{font-size:0.82rem;font-weight:700;color:var(--muted)}
+.chip{padding:8px 18px;border:1px solid var(--border);background:var(--card);color:var(--sub);font-family:var(--font);font-size:0.82rem;font-weight:600;border-radius:20px;cursor:pointer;transition:all .25s}
+.chip:hover{border-color:rgba(255,255,255,0.25);color:var(--text)}
+.chip.on{border-color:var(--brand);background:rgba(99,102,241,0.22);color:#fff;box-shadow:0 0 14px var(--glow)}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px}
+.job-card{background:var(--card);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:all .35s;display:flex;flex-direction:column;gap:14px}
+.job-card:hover{border-color:rgba(255,255,255,0.14);transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,0.35)}
+.job-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.job-head h3{font-size:1.05rem;font-weight:800;flex:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{padding:5px 11px;border-radius:12px;font-size:0.73rem;font-weight:700}
+.badge-ai{background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.15));color:#c4b5fd;border:1px solid rgba(139,92,246,0.3)}
+.badge-t1{background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.35)}
+.badge-t2{background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.3)}
+.badge-t3{background:rgba(59,130,246,0.2);color:#60a5fa;border:1px solid rgba(59,130,246,0.3)}
+.badge-t4{background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(34,197,94,0.3)}
+.badge-t9{background:rgba(139,92,246,0.2);color:#a78bfa;border:1px solid rgba(139,92,246,0.3)}
+.badge-eco{background:rgba(34,197,94,0.1);color:#4ade80;border:1px solid rgba(34,197,94,0.18);font-size:0.68rem}
+.badge-c{background:rgba(59,130,246,0.2);color:#60a5fa;border:1px solid rgba(59,130,246,0.3)}
+.badge-s{background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(34,197,94,0.3)}
+.job-company{font-size:0.95rem;color:var(--sub);font-weight:600}
+.job-match{font-size:0.9rem;color:var(--muted);line-height:1.65;padding:14px;background:rgba(255,255,255,0.018);border-radius:10px;border-left:3px solid var(--brand)}
+.job-links{display:flex;flex-direction:column;gap:8px}
+.job-link{display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--border);border-radius:10px;color:var(--sub);text-decoration:none;font-size:0.84rem;font-weight:600;transition:all .2s}
+.job-link:hover{border-color:var(--brand);color:#a78bfa;background:rgba(99,102,241,0.06)}
+.job-link svg{flex-shrink:0;width:16px;height:16px}
+.job-link-p{border-color:var(--brand);background:rgba(99,102,241,0.1);color:#fff}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:var(--r);grid-column:1/-1;margin-top:10px}
+.cat-header span:first-child{font-weight:800}
+.score-card{display:flex;align-items:center;gap:36px}
+.score-circle{position:relative;width:140px;height:140px;flex-shrink:0}
+.score-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-size:2.8rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.upload-zone{border:2px dashed rgba(255,255,255,0.15);border-radius:var(--r);padding:56px 36px;text-align:center;cursor:pointer;transition:all .35s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--brand);background:rgba(99,102,241,0.06);transform:scale(1.01)}
+.upload-zone h3{font-size:1.2rem;font-weight:700;margin:16px 0 8px}
+.upload-zone p{color:var(--muted);font-size:0.9rem;margin-bottom:22px}
+.rec-act{text-align:center;padding:8px 0}
+.rec-act .btn{font-size:1rem;padding:18px 40px;animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 35px rgba(99,102,241,0.2)}50%{box-shadow:0 0 55px rgba(99,102,241,0.45)}}
+.q-item{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:var(--r);padding:26px;margin-bottom:16px}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-size:0.8rem;font-weight:800;margin-right:8px}
+@media(max-width:768px){.job-grid{grid-template-columns:1fr}.header{padding:0 16px}.logo-sub{display:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-orb"></div><div class="bg-orb"></div><div class="bg-orb"></div></div>
+
+<header class="header">
+  <div class="logo">
+    <svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="url(#lg)"/><path d="M10 20l5-7 4 5 7-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="28" cy="8" r="2" fill="#fbbf24"/><defs><linearGradient id="lg" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>
+    <span class="logo-text">Offer<span class="logo-accent">Forge</span></span>
+    <span class="logo-sub">铸职工坊</span>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-t="resume">📄 简历创建完善</button>
+    <button class="nav-tab" data-t="jobs">🎯 岗位推荐</button>
+  </nav>
+</header>
+
+<main>
+  <section class="tab active" id="tab-resume">
+    <div class="modes"><button class="mode-btn on" data-m="upload">📤 上传简历分析</button><button class="mode-btn" data-m="gen">✨ AI生成简历</button></div>
+    <div id="panel-upload">
+      <div class="card"><div class="upload-zone" id="dropZone"><input type="file" id="fileInp" accept=".pdf,.doc,.docx" hidden><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg><h3>拖拽或点击上传简历</h3><p>支持 PDF、Word 格式，不超过 10MB</p><button class="btn" onclick="document.getElementById('fileInp').click()">选择文件</button></div><div id="fileInfo" style="display:none;padding:16px;background:rgba(255,255,255,0.03);border-radius:10px;margin-top:16px"><span id="fname"></span><button class="btn btn-o" style="margin-left:12px;font-size:0.8rem" onclick="resetUpload()">✕ 移除</button></div></div>
+      <div id="analysisRes" style="display:none;margin-top:24px"></div>
+      <div class="rec-act" id="recAct1" style="display:none"><button class="btn" onclick="goRecommend(state.resumeText)">🎯 根据此简历推荐岗位</button></div>
+    </div>
+    <div id="panel-gen" style="display:none">
+      <div class="step active" id="step1"><div class="card"><div class="step-title">第一步：选择职业方向</div><div class="step-desc">选择方向，AI 生成针对性问题</div><div class="career-tags" id="tags"></div><div style="display:flex;gap:12px;margin-top:12px"><input class="input" id="customCareer" placeholder="或输入自定义方向..."><button class="btn" id="startQ">开始生成问题</button></div></div></div>
+      <div class="step" id="step2"><div class="card"><div id="qlist"></div><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px"><button class="btn btn-o" id="back1">← 返回</button><button class="btn" id="genResume">✨ 生成简历</button></div></div></div>
+      <div class="step" id="step3"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div class="step-title">✅ 简历生成完成</div><div><button class="btn btn-o" id="redoResume">重新生成</button><button class="btn" id="copyResume" style="margin-left:8px">📋 复制</button></div></div><div class="gen-resume" id="genOut"></div><div class="rec-act"><button class="btn" onclick="goRecommend(state.genResume)">🎯 根据此简历推荐岗位</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-jobs">
+    <div class="card" style="text-align:center;margin-bottom:24px"><div class="step-title">智能岗位推荐</div><div class="step-desc">输入职业意向或简历，DeepSeek AI 从 30 家公司中精准匹配</div><input class="input" id="jobKeyword" placeholder="例如：前端开发 React 校招" style="margin-bottom:12px"><textarea class="input" id="jobResume" placeholder="或粘贴简历内容..." rows="3" style="margin-bottom:16px"></textarea><button class="btn btn-lg" id="searchJobs">🔍 开始推荐</button></div>
+    <div class="filters" id="filterBar"></div>
+    <div class="job-grid" id="jobGrid"><div class="card" style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted)">输入职业方向后点击"开始推荐"</div></div>
+  </section>
+</main>
+
+<div class="loading" id="loading" style="display:none"><div class="spinner"></div><p id="loadText">处理中...</p></div>
+<footer>Powered by <strong style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">DeepSeek AI</strong> · OfferForge 铸职工坊</footer>
+
+<script>
+// Register Service Worker as API proxy (bypasses browser CORS)
+if('serviceWorker' in navigator){
+  const swCode = `
+self.addEventListener('fetch',e=>{
+  const url=new URL(e.request.url);
+  if(url.pathname==='/api-proxy'){
+    const target=url.searchParams.get('url');
+    const headers={};e.request.headers.forEach((v,k)=>{if(k!=='host')headers[k]=v});
+    e.respondWith(fetch(target,{method:e.request.method,headers,body:e.request.method!=='GET'?e.request.body:null}));
+  }
+});
+`;
+  const blob=new Blob([swCode],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+
+// ── State ──
+const state={tab:'resume',mode:'upload',resumeText:'',genResume:'',allJobs:[],filter:'全部',career:''};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const DSK='sk-a8c04ec576b741dab156499defcd279f';
+const DS_URL='https://api.deepseek.com/v1/chat/completions';
+
+// ── DeepSeek API (via direct fetch - works from CloudStudio) ──
+async function callDS(messages,temp=0.5,maxT=4000){
+  const r=await fetch(DS_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+DSK},
+    body:JSON.stringify({model:'deepseek-chat',messages,temperature:temp,max_tokens:maxT})
+  });
+  if(!r.ok){const e=await r.text().catch(()=>'');throw new Error(`API ${r.status}: ${e.substring(0,100)}`)}
+  const d=await r.json();
+  return d.choices[0].message.content;
+}
+
+// ── Toast ──
+function toast(msg,ok=true){const t=document.createElement('div');t.className='toast '+(ok?'toast-ok':'toast-err');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4000)}
+function showError(msg){$('#jobGrid').innerHTML=`<div class="card" style="grid-column:1/-1;text-align:center;padding:48px"><p style="color:#f87171;font-size:1.1rem;font-weight:700;margin-bottom:12px">❌ ${msg}</p></div>`;loading(false)}
+
+// ── Loading ──
+function loading(show,text='处理中...'){$('#loading').style.display=show?'flex':'none';if(show)$('#loadText').textContent=text}
+
+// ── Tabs ──
+$$('.nav-tab').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.t;$$('.nav-tab').forEach(x=>x.classList.toggle('active',x===b));$$('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+state.tab))}));
+$$('.mode-btn').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.m;$$('.mode-btn').forEach(x=>x.classList.toggle('on',x===b));$('#panel-upload').style.display=state.mode==='upload'?'':'none';$('#panel-gen').style.display=state.mode==='gen'?'':'none'}));
+$('#panel-gen').style.display='none';
+
+// ── Upload ──
+const dz=$('#dropZone'),fi=$('#fileInp');
+dz.addEventListener('click',()=>fi.click());dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0])});fi.addEventListener('change',()=>{if(fi.files[0])handleFile(fi.files[0])});
+async function handleFile(file){if(!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(file.type)){toast('仅支持 PDF/Word',false);return}if(file.size>10*1024*1024){toast('文件不能超过10MB',false);return}$('#fname').textContent=file.name;$('#fileInfo').style.display='';dz.style.display='none';let text='';try{if(file.type==='application/pdf'){const buf=await file.arrayBuffer();const pdfjsLib=window['pdfjs-dist/build/pdf'];pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:buf}).promise;const pages=[];for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();pages.push(c.items.map(x=>x.str).join(' '))}text=pages.join('\n')}else{text=await file.text()}}catch(e){text='[无法解析文件内容] '+file.name}state.resumeText=text;analyzeResume(text)}
+function resetUpload(){state.resumeText='';fi.value='';dz.style.display='';$('#fileInfo').style.display='none';$('#analysisRes').style.display='none';$('#recAct1').style.display='none'}
+
+async function analyzeResume(text){loading(true,'🤖 DeepSeek AI 分析简历中...');try{const r=await callDS([{role:'system',content:'你是资深HR。完整返回JSON（不要markdown包裹）：{"score":85,"overall":"总评","structure":["建议"],"content":["建议"],"highlights":["建议"],"keywords":["词"],"rewrite_examples":[{"original":"...","improved":"..."}]}'},{role:'user',content:`分析简历并给6维度专业建议：\n${text.substring(0,4000)}`}],0.3,3000);let d;try{d=JSON.parse(r)}catch(e){d=JSON.parse(r.match(/\{[\s\S]*\}/)[0])}renderAnalysis(d);$('#recAct1').style.display='';toast('分析完成！')}catch(e){toast('分析失败：'+e.message,false)}finally{loading(false)}}
+
+function renderAnalysis(d){const s=d.score||0;const el=$('#analysisRes');el.style.display='';el.innerHTML=`<div class="card score-card"><div class="score-circle"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="url(#lg)" stroke-width="6" stroke-dasharray="339.292" stroke-dashoffset="${339.292-(s/100)*339.292}" stroke-linecap="round" transform="rotate(-90 60 60)" style="transition:1.5s"/></svg><div class="score-num">${s}<small style="font-size:0.8rem;color:var(--muted)">分</small></div></div><div><h3>简历综合评分</h3><p style="color:var(--sub)">${d.overall||''}</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">${['structure','content','highlights','keywords'].map(k=>{const t={'structure':'📐 结构优化','content':'📝 内容强化','highlights':'💡 亮点挖掘','keywords':'🔑 关键词'}[k];if(!d[k]||!d[k].length)return'';return`<div class="card" style="padding:24px"><h4 style="font-weight:800;margin-bottom:12px">${t}</h4>${k==='keywords'?d[k].map(w=>`<span style="display:inline-block;padding:6px 15px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);border-radius:20px;font-size:0.85rem;color:#a78bfa;margin:4px 6px 4px 0">${w}</span>`).join(''):'<ul style="list-style:none;display:flex;flex-direction:column;gap:10px">'+d[k].map(v=>`<li style="padding-left:20px;position:relative;color:var(--sub);font-size:0.9rem"><span style="position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--brand)"></span>${v}</li>`).join('')+'</ul>'}</div>`}).join('')}</div>`;el.scrollIntoView({behavior:'smooth'})}
+
+// ── Company DB ──
+const COS={字节跳动:{t:1,l:'🔥 一线',e:null,ty:'大厂',cu:'https://jobs.bytedance.com/campus',r:['前端开发','后端开发','算法工程师','产品经理','游戏策划','数据分析','运营','测试开发','客户端开发','AI工程师']},腾讯:{t:1,l:'🔥 一线',e:null,ty:'大厂',cu:'https://join.qq.com',r:['前端开发','后端开发','游戏策划','游戏开发','产品经理','算法工程师','运营','数据分析','客户端开发']},阿里巴巴:{t:1,l:'🔥 一线',e:null,ty:'大厂',cu:'https://campus.alibaba.com',r:['Java开发','前端开发','算法工程师','产品经理','数据工程师','测试开发','运营']},拼多多:{t:1,l:'🔥 一线',e:'腾讯系',ty:'大厂',cu:'https://careers.pinduoduo.com/campus',r:['Java开发','前端开发','算法工程师','产品经理','运营']},美团:{t:2,l:'🏢 二线',e:'腾讯系',ty:'大厂',cu:'https://campus.meituan.com',r:['Java开发','前端开发','算法工程师','产品经理','数据分析','运营']},小米:{t:2,l:'🏢 二线',e:null,ty:'大厂',cu:'https://hr.xiaomi.com/campus',r:['Android开发','前端开发','嵌入式开发','产品经理','硬件工程师']},网易:{t:2,l:'🏢 二线',e:null,ty:'大厂',cu:'https://campus.163.com',r:['游戏策划','游戏开发','前端开发','后端开发','产品经理','运营','算法工程师']},京东:{t:2,l:'🏢 二线',e:'腾讯系',ty:'大厂',cu:'https://campus.jd.com',r:['Java开发','前端开发','供应链','产品经理','数据分析','运营']},百度:{t:2,l:'🏢 二线',e:null,ty:'大厂',cu:'https://talent.baidu.com',r:['前端开发','后端开发','算法工程师','AI工程师','产品经理','测试开发']},快手:{t:2,l:'🏢 二线',e:'腾讯系',ty:'大厂',cu:'https://campus.kuaishou.cn',r:['前端开发','后端开发','算法工程师','产品经理','运营']},华为:{t:2,l:'🏢 二线',e:null,ty:'大厂',cu:'https://career.huawei.com',r:['软件开发','算法工程师','硬件工程师','测试工程师','通信工程师']},B站:{t:3,l:'📌 新锐',e:'腾讯系',ty:'垂直名企',cu:'https://jobs.bilibili.com/campus',r:['前端开发','后端开发','产品经理','运营','内容策划']},小红书:{t:3,l:'📌 新锐',e:'腾讯系',ty:'独角兽',cu:'https://job.xiaohongshu.com/campus',r:['前端开发','后端开发','算法工程师','产品经理','运营']},携程:{t:3,l:'📌 新锐',e:null,ty:'垂直名企',cu:'https://campus.ctrip.com',r:['Java开发','前端开发','产品经理','数据分析','运营']},米哈游:{t:3,l:'📌 新锐',e:null,ty:'独角兽',cu:'https://campus.mihoyo.com',r:['游戏策划','游戏开发','Unity开发','技术美术','运营']},滴滴:{t:3,l:'📌 新锐',e:null,ty:'垂直名企',cu:'https://campus.didiglobal.com',r:['Java开发','前端开发','算法工程师','产品经理','数据分析']},SHEIN:{t:3,l:'📌 新锐',e:null,ty:'独角兽',cu:'https://shein.com/careers',r:['Java开发','前端开发','供应链','产品经理','运营']},智谱AI:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://www.zhipuai.cn',r:['算法工程师','前端开发','后端开发','产品经理','AI研究员']},月之暗面:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://www.moonshot.cn/join',r:['算法工程师','前端开发','后端开发','产品经理']},MiniMax:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://www.minimaxi.com',r:['算法工程师','前端开发','后端开发','产品经理']},文远知行:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://www.weride.ai',r:['算法工程师','C++开发','自动驾驶工程师']},地平线:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://horizon.ai',r:['算法工程师','C++开发','嵌入式开发','芯片设计']},摩尔线程:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://www.mthreads.com',r:['GPU工程师','C++开发','算法工程师','芯片设计']},旷视科技:{t:4,l:'🚀 初创',e:null,ty:'初创',cu:'https://campus.megvii.com',r:['算法工程师','C++开发','前端开发']},Google:{t:9,l:'🌍 国际',e:null,ty:'外企',cu:'https://careers.google.com/students',r:['软件工程师','前端开发','算法工程师','产品经理']},Microsoft:{t:9,l:'🌍 国际',e:null,ty:'外企',cu:'https://careers.microsoft.com/students',r:['软件工程师','前端开发','算法工程师','产品经理']},NVIDIA:{t:9,l:'🌍 国际',e:null,ty:'外企',cu:'https://nvidia.com/careers',r:['GPU工程师','C++开发','算法工程师']},Shopee:{t:9,l:'🌍 国际',e:'腾讯系',ty:'外企',cu:'https://careers.shopee.cn/campus',r:['Java开发','前端开发','算法工程师','产品经理']}};
+const COS_LIST=Object.entries(COS).map(([n,i])=>`${n}(${i.l}${i.e?' '+i.e:''}):${i.r.slice(0,5).join('/')}`).join('; ');
+function findCo(name){return COS[name]||null}
+function bossLink(c,j,isCampus){return `https://www.zhipin.com/web/geek/job?query=${encodeURIComponent(c+' '+j)}&city=100010000${isCampus?'&experience=101':''}`}
+
+// ── AI Generate ──
+const careers=['前端开发工程师','后端开发工程师','全栈开发工程师','数据分析师','产品经理','UI/UX设计师','算法工程师','测试工程师','运维工程师','游戏策划','市场营销','运营专员','人力资源'];
+$('#tags').innerHTML=careers.map(c=>`<span class="career-tag" data-c="${c}">${c}</span>`).join('');
+$$('.career-tag').forEach(t=>t.addEventListener('click',()=>{$$('.career-tag').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');state.career=t.dataset.c;$('#customCareer').value=''}));
+$('#customCareer').addEventListener('input',function(){if(this.value.trim()){state.career=this.value.trim();$$('.career-tag').forEach(x=>x.classList.remove('sel'))}});
+
+$('#startQ').addEventListener('click',async()=>{if(!state.career){toast('请选择职业方向',false);return}loading(true,'🤖 DeepSeek 生成问题中...');try{const r=await callDS([{role:'system',content:'你是职业规划师。返回JSON：{"questions":[{"id":1,"category":"类别","question":"问题","hint":"提示"}]}'},{role:'user',content:`为"${state.career}"生成8~12个问题帮助撰写简历，涵盖教育、技能、项目、经历、证书、目标。`}],0.5,3000);const d=JSON.parse(r.match(/\{[\s\S]*\}/)[0]);$('#qlist').innerHTML=(d.questions||[]).map((q,i)=>`<div class="q-item"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="q-num">${i+1}</span><span style="font-size:0.73rem;font-weight:700;color:#a78bfa;background:rgba(99,102,241,0.12);padding:3px 10px;border-radius:12px">${q.category||''}</span></div><div style="font-weight:700;margin-bottom:6px">${q.question}</div>${q.hint?`<div style="font-size:0.85rem;color:var(--muted);margin-bottom:10px">💡 ${q.hint}</div>`:''}<textarea class="input" data-q="${q.question}" rows="3" placeholder="请输入..."></textarea></div>`).join('');$$('.step').forEach(s=>s.classList.remove('active'));$('#step2').classList.add('active')}catch(e){toast('生成失败：'+e.message,false)}finally{loading(false)}});
+$('#back1').addEventListener('click',()=>{$$('.step').forEach(s=>s.classList.remove('active'));$('#step1').classList.add('active')});$('#redoResume').addEventListener('click',()=>{$$('.step').forEach(s=>s.classList.remove('active'));$('#step2').classList.add('active')});
+
+$('#genResume').addEventListener('click',async()=>{const ans=[];$$('#qlist textarea').forEach(ta=>{const v=ta.value.trim();if(v)ans.push({question:ta.dataset.q,answer:v})});if(!ans.length){toast('请至少回答一个问题',false);return}loading(true,'🤖 DeepSeek 生成简历中...');try{const r=await callDS([{role:'system',content:'你是简历撰写专家。Markdown格式，STAR法则写经历，量化成果。'},{role:'user',content:`为"${state.career}"方向生成完整专业简历（个人信息/简介/教育/技能/项目/经历/证书/自我评价）：\n${ans.map((a,i)=>`Q${i+1}:${a.question}\nA${i+1}:${a.answer}`).join('\n\n')}`}],0.5,4000);state.genResume=r;$('#genOut').innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^### (.+)/gm,'<h3>$1</h3>').replace(/^## (.+)/gm,'<h2>$1</h2>');$$('.step').forEach(s=>s.classList.remove('active'));$('#step3').classList.add('active');toast('简历生成成功！')}catch(e){toast('生成失败：'+e.message,false)}finally{loading(false)}});
+$('#copyResume').addEventListener('click',()=>{navigator.clipboard.writeText(state.genResume).then(()=>toast('已复制！')).catch(()=>toast('复制失败',false))});
+
+// ── Jobs ──
+$('#searchJobs').addEventListener('click',()=>{const kw=$('#jobKeyword').value.trim(),rt=$('#jobResume').value.trim();if(!kw&&!rt){toast('请输入职业意向或简历内容',false);return}recommendJobs(kw,rt)});
+function goRecommend(text){if(!text){toast('暂无内容',false);return}$('#jobKeyword').value='';$('#jobResume').value=text.substring(0,3000);$$('.nav-tab').forEach(b=>{b.classList.toggle('active',b.dataset.t==='jobs')});$$('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-jobs'));state.tab='jobs';setTimeout(()=>recommendJobs('',text),300)}
+
+async function recommendJobs(keyword,resumeText){loading(true,'🤖 DeepSeek 从'+Object.keys(COS).length+'家公司中匹配...');try{const ctx=(resumeText||keyword||'').substring(0,2000);const r=await callDS([{role:'system',content:`你是资深招聘顾问。只能推荐以下数据库中的公司，只能推荐该公司r字段列出的岗位。返回JSON：{"summary":"说明","jobs":[{"title":"岗位","match_reason":"理由","recruitment_type":"校招","company":"公司","is_big_company":true}]}\n数据库：${COS_LIST}`},{role:'user',content:`推荐10~15个岗位：\n用户：${ctx}`}],0.2,4000);const j=JSON.parse(r.match(/\{[\s\S]*\}/)[0]);const enriched=(j.jobs||[]).map(x=>{const co=findCo(x.company);return{...x,recommended_by:'deepseek',company_type:co?co.ty:'其他',tier:co?co.t:0,tier_label:co?co.l:'',ecosystem:co?co.e:null,official_careers_url:co?co.cu:'',boss_link:bossLink(x.company,x.title,x.recruitment_type!=='社招')}});const existing=new Set(enriched.map(j=>j.company+'|'+j.title));const kw=(keyword||resumeText||'').toLowerCase();Object.entries(COS).forEach(([name,info])=>{info.r.forEach(role=>{const key=name+'|'+role;if(existing.has(key)||enriched.length>=60)return;const relevant=kw.split(/[\s,，]+/).some(w=>role.includes(w)||w.includes(role.substring(0,4)));if(!relevant&&enriched.length>10)return;existing.add(key);const isC=/校招|应届|实习/.test(ctx);enriched.push({title:role+(isC?'（校招）':''),match_reason:`${name} ${role}方向，${info.l}，关注官方渠道获取最新HC`,recruitment_type:isC?'校招':'社招',company:name,is_big_company:info.t>0,recommended_by:'db',company_type:info.ty,tier:info.t,tier_label:info.l,ecosystem:info.e,official_careers_url:info.cu,boss_link:bossLink(name,role,isC)})})});enriched.sort((a,b)=>(a.recommended_by==='deepseek'?-1:1)-(b.recommended_by==='deepseek'?-1:1));state.allJobs=enriched;renderJobs();toast(`DeepSeek推荐${j.jobs.length}个 + 数据库${enriched.length-j.jobs.length}个`)}catch(e){showError('DeepSeek API 调用失败：'+e.message)}finally{loading(false)}}
+
+function renderJobs(){$('#filterBar').innerHTML='<span>筛选：</span>'+['全部','大厂','独角兽','垂直名企','外企','初创'].map(t=>`<span class="chip${t===state.filter?' on':''}" data-f="${t}">${t==='全部'?'全部':{'大厂':'🔥 大厂','独角兽':'🦄 独角兽','垂直名企':'🏗️ 垂直名企','外企':'🌍 外企','初创':'🚀 初创'}[t]}</span>`).join('');$$('.chip').forEach(c=>c.addEventListener('click',()=>{state.filter=c.dataset.f;$$('.chip').forEach(x=>x.classList.toggle('on',x===c));renderFiltered()}));renderFiltered()}
+
+function renderFiltered(){let jobs=state.allJobs;if(state.filter!=='全部')jobs=jobs.filter(j=>j.company_type===state.filter);if(jobs.length>200)jobs=jobs.slice(0,200);const grid=$('#jobGrid');if(!jobs.length){grid.innerHTML='<div class="card" style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted)">没有匹配岗位</div>';return}const cats={};jobs.forEach(j=>{const c=j.recruitment_type==='社招'?'社招':'校招';const k=(j.tier_label||'其他')+'·'+c;if(!cats[k])cats[k]=[];cats[k].push(j)});grid.innerHTML='';Object.entries(cats).forEach(([cat,js])=>{const h=document.createElement('div');h.className='cat-header';h.innerHTML=`<span>${cat}</span><span style="color:var(--muted);font-size:0.78rem">${js.length} 个</span>`;grid.appendChild(h);js.forEach(j=>{const isS=j.recruitment_type==='社招',isDS=j.recommended_by==='deepseek',tl=j.tier_label||'';const bl=j.boss_link||bossLink(j.company||'',j.title||'',!isS);const card=document.createElement('div');card.className='job-card';card.innerHTML=`<div class="job-head"><h3>${j.title||''}</h3><div class="badges">${isDS?'<span class="badge badge-ai">🤖 DeepSeek AI</span>':''}${tl?`<span class="badge badge-t${j.tier||0}">${tl}</span>`:''}${j.ecosystem?`<span class="badge badge-eco">🔗 ${j.ecosystem}</span>`:''}<span class="badge ${isS?'badge-s':'badge-c'}">${isS?'社招':'校招'}</span></div></div><div class="job-company"><strong>${j.company||''}</strong>${j.company_type?` <span style="font-size:0.78rem;color:var(--muted)">· ${j.company_type}</span>`:''}</div><div class="job-match">${j.match_reason||'基于背景推荐'}</div><div class="job-links"><a href="${bl}" target="_blank" class="job-link job-link-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>BOSS直聘搜索「${j.company} ${j.title}」</a>${j.official_careers_url?`<a href="${j.official_careers_url}" target="_blank" class="job-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>公司官网</a>`:''}<a href="https://search.bilibili.com/all?keyword=${encodeURIComponent((j.company||'')+' 公司介绍')}" target="_blank" class="job-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="14" height="14" rx="2"/></svg>B站了解「${j.company}」</a></div>`;grid.appendChild(card)})})}
+</script>
+</body>
+</html>

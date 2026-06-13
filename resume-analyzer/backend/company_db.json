@@ -1,0 +1,1764 @@
+{
+  "updated_at": "2026-06-13T09:45:39.192Z",
+  "total_companies": 62,
+  "companies": {
+    "360": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "垂直名企",
+      "careers_url": "https://360.cn/job/",
+      "campus_url": "https://360.cn/job/",
+      "aliases": [
+        "奇虎360"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "安全工程师",
+        "算法工程师",
+        "测试开发",
+        "C++开发",
+        "产品经理"
+      ],
+      "social": {
+        "wechat": "360招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "360内推"
+      }
+    },
+    "字节跳动": {
+      "tier": 1,
+      "tier_label": "🔥 大厂·一线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://jobs.bytedance.com/experienced",
+      "campus_url": "https://jobs.bytedance.com/campus",
+      "aliases": [
+        "字节",
+        "bytedance",
+        "抖音",
+        "tiktok"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "客户端开发",
+        "算法工程师",
+        "产品经理",
+        "游戏策划",
+        "数据分析",
+        "运营",
+        "测试开发",
+        "安全工程师",
+        "AI工程师"
+      ],
+      "social": {
+        "wechat": "字节招聘（含视频号直播）",
+        "xiaohongshu": "字节招聘",
+        "douyin": "@字节君",
+        "bilibili": "字节招聘",
+        "maimai": "字节跳动内推"
+      }
+    },
+    "腾讯": {
+      "tier": 1,
+      "tier_label": "🔥 大厂·一线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://careers.tencent.com/",
+      "campus_url": "https://join.qq.com/",
+      "aliases": [
+        "tencent",
+        "腾讯科技",
+        "微信"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "游戏策划",
+        "游戏开发",
+        "产品经理",
+        "算法工程师",
+        "安全工程师",
+        "运营",
+        "数据分析",
+        "客户端开发",
+        "AI研究员",
+        "技术美术"
+      ],
+      "social": {
+        "wechat": "腾讯招聘（含视频号直播）",
+        "xiaohongshu": "腾讯招聘",
+        "douyin": "@腾讯招聘",
+        "bilibili": "腾讯招聘",
+        "maimai": "腾讯内推"
+      }
+    },
+    "阿里巴巴": {
+      "tier": 1,
+      "tier_label": "🔥 大厂·一线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://talent.alibaba.com/",
+      "campus_url": "https://campus.alibaba.com/",
+      "aliases": [
+        "阿里",
+        "alibaba",
+        "淘宝",
+        "天猫",
+        "阿里云"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据工程师",
+        "测试开发",
+        "运营",
+        "客户端开发",
+        "安全工程师"
+      ],
+      "social": {
+        "wechat": "阿里巴巴招聘",
+        "xiaohongshu": "阿里招聘",
+        "douyin": "@阿里巴巴招聘",
+        "bilibili": "阿里巴巴招聘",
+        "maimai": "阿里内推"
+      }
+    },
+    "拼多多": {
+      "tier": 1,
+      "tier_label": "🔥 大厂·一线",
+      "ecosystem": "腾讯系",
+      "type": "大厂",
+      "careers_url": "https://careers.pinduoduo.com/",
+      "campus_url": "https://careers.pinduoduo.com/campus",
+      "aliases": [
+        "pinduoduo",
+        "temu"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "数据分析",
+        "安全工程师"
+      ],
+      "social": {
+        "wechat": "拼多多招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "拼多多内推"
+      }
+    },
+    "美团": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": "腾讯系",
+      "type": "大厂",
+      "careers_url": "https://zhaopin.meituan.com/",
+      "campus_url": "https://campus.meituan.com/",
+      "aliases": [
+        "meituan"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "测试开发",
+        "客户端开发"
+      ],
+      "social": {
+        "wechat": "美团招聘（含视频号）",
+        "xiaohongshu": "美团招聘",
+        "douyin": "@美团招聘",
+        "bilibili": "美团招聘",
+        "maimai": "美团内推"
+      }
+    },
+    "小米": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://xiaomi.jobs.f.mioffice.cn/",
+      "campus_url": "https://hr.xiaomi.com/campus",
+      "aliases": [
+        "xiaomi"
+      ],
+      "common_roles": [
+        "Android开发",
+        "前端开发",
+        "嵌入式开发",
+        "产品经理",
+        "IoT工程师",
+        "Java开发",
+        "算法工程师",
+        "硬件工程师"
+      ],
+      "social": {
+        "wechat": "小米招聘",
+        "xiaohongshu": "小米招聘",
+        "douyin": "@小米招聘",
+        "bilibili": "小米公司",
+        "maimai": "小米内推"
+      }
+    },
+    "网易": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://hr.163.com/",
+      "campus_url": "https://campus.163.com/",
+      "aliases": [
+        "netease",
+        "网易游戏",
+        "网易云音乐"
+      ],
+      "common_roles": [
+        "游戏策划",
+        "游戏开发",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "运营",
+        "算法工程师",
+        "数据分析",
+        "技术美术"
+      ],
+      "social": {
+        "wechat": "网易招聘",
+        "xiaohongshu": "网易招聘",
+        "douyin": "@网易招聘",
+        "bilibili": "网易招聘",
+        "maimai": "网易内推"
+      }
+    },
+    "京东": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": "腾讯系",
+      "type": "大厂",
+      "careers_url": "https://zhaopin.jd.com/",
+      "campus_url": "https://campus.jd.com/",
+      "aliases": [
+        "jd",
+        "京东集团"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "供应链",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "算法工程师",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "京东招聘（含视频号直播）",
+        "xiaohongshu": "京东招聘",
+        "douyin": "@京东招聘",
+        "bilibili": "京东招聘",
+        "maimai": "京东内推"
+      }
+    },
+    "百度": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://talent.baidu.com/",
+      "campus_url": "https://talent.baidu.com/jobs/social-list",
+      "aliases": [
+        "baidu"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "AI工程师",
+        "产品经理",
+        "测试开发",
+        "自动驾驶工程师",
+        "NLP工程师"
+      ],
+      "social": {
+        "wechat": "百度招聘",
+        "xiaohongshu": "百度招聘",
+        "douyin": "@百度招聘",
+        "bilibili": "百度招聘",
+        "maimai": "百度内推"
+      }
+    },
+    "快手": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": "腾讯系",
+      "type": "大厂",
+      "careers_url": "https://zhaopin.kuaishou.cn/",
+      "campus_url": "https://campus.kuaishou.cn/",
+      "aliases": [
+        "kuaishou"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "客户端开发",
+        "音视频开发",
+        "数据分析"
+      ],
+      "social": {
+        "wechat": "快手招聘（含视频号直播）",
+        "xiaohongshu": "快手招聘",
+        "douyin": "@快手招聘",
+        "bilibili": "快手招聘",
+        "maimai": "快手内推"
+      }
+    },
+    "华为": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://career.huawei.com/",
+      "campus_url": "https://career.huawei.com/reccampportal/",
+      "aliases": [
+        "huawei"
+      ],
+      "common_roles": [
+        "软件开发",
+        "算法工程师",
+        "硬件工程师",
+        "测试工程师",
+        "通信工程师",
+        "AI工程师",
+        "芯片设计",
+        "云计算工程师"
+      ],
+      "social": {
+        "wechat": "华为招聘",
+        "xiaohongshu": "华为招聘",
+        "douyin": "@华为招聘",
+        "bilibili": "华为招聘",
+        "maimai": "华为内推"
+      }
+    },
+    "蚂蚁集团": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": "阿里系",
+      "type": "大厂",
+      "careers_url": "https://talent.antgroup.com/",
+      "campus_url": "https://talent.antgroup.com/campus",
+      "aliases": [
+        "antgroup",
+        "蚂蚁",
+        "支付宝"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "风控工程师",
+        "数据工程师",
+        "安全工程师",
+        "区块链工程师"
+      ],
+      "social": {
+        "wechat": "蚂蚁集团招聘",
+        "xiaohongshu": "蚂蚁招聘",
+        "douyin": null,
+        "bilibili": "蚂蚁集团",
+        "maimai": "蚂蚁内推"
+      }
+    },
+    "商汤科技": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://www.sensetime.com/cn/careers",
+      "campus_url": "https://campus.sensetime.com/",
+      "aliases": [
+        "sensetime",
+        "商汤"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "AI研究员",
+        "C++开发",
+        "前端开发",
+        "产品经理",
+        "计算机视觉工程师",
+        "自动驾驶工程师"
+      ],
+      "social": {
+        "wechat": "商汤科技招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "商汤内推"
+      }
+    },
+    "BOSS直聘": {
+      "tier": 2,
+      "tier_label": "🏢 大厂·二线",
+      "ecosystem": null,
+      "type": "大厂",
+      "careers_url": "https://www.zhipin.com/gongsir/4a42f40b27034be01n1739S8.html",
+      "campus_url": "https://www.zhipin.com/gongsir/4a42f40b27034be01n1739S8.html",
+      "aliases": [
+        "boss直聘",
+        "kanzhun"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "测试开发",
+        "Java开发"
+      ],
+      "social": {
+        "wechat": "BOSS直聘招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "BOSS直聘内推"
+      }
+    },
+    "哔哩哔哩": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://jobs.bilibili.com/",
+      "campus_url": "https://jobs.bilibili.com/campus",
+      "aliases": [
+        "bilibili",
+        "B站"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "运营",
+        "内容策划",
+        "游戏运营",
+        "算法工程师",
+        "Android开发"
+      ],
+      "social": {
+        "wechat": "哔哩哔哩招聘",
+        "xiaohongshu": "B站招聘",
+        "douyin": "@哔哩哔哩招聘",
+        "bilibili": "哔哩哔哩招聘",
+        "maimai": "B站内推"
+      }
+    },
+    "小红书": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系/阿里系",
+      "type": "独角兽",
+      "careers_url": "https://job.xiaohongshu.com/",
+      "campus_url": "https://job.xiaohongshu.com/campus",
+      "aliases": [
+        "xiaohongshu",
+        "RED"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "内容运营",
+        "数据分析",
+        "推荐算法"
+      ],
+      "social": {
+        "wechat": "小红书招聘",
+        "xiaohongshu": "小红书招聘",
+        "douyin": "@小红书招聘",
+        "bilibili": "小红书招聘",
+        "maimai": "小红书内推"
+      }
+    },
+    "携程": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "垂直名企",
+      "careers_url": "https://job.ctrip.com/",
+      "campus_url": "https://campus.ctrip.com/",
+      "aliases": [
+        "ctrip",
+        "携程旅行"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "算法工程师",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "携程招聘",
+        "xiaohongshu": "携程招聘",
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "携程内推"
+      }
+    },
+    "米哈游": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "独角兽",
+      "careers_url": "https://campus.mihoyo.com/",
+      "campus_url": "https://campus.mihoyo.com/",
+      "aliases": [
+        "mihoyo",
+        "miHoYo",
+        "原神",
+        "崩坏"
+      ],
+      "common_roles": [
+        "游戏策划",
+        "游戏开发",
+        "Unity开发",
+        "技术美术",
+        "运营",
+        "数据分析",
+        "前端开发",
+        "后端开发"
+      ],
+      "social": {
+        "wechat": "米哈游招聘",
+        "xiaohongshu": "米哈游招聘",
+        "douyin": "@米哈游招聘",
+        "bilibili": "米哈游招聘",
+        "maimai": "米哈游内推"
+      }
+    },
+    "滴滴": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "垂直名企",
+      "careers_url": "https://talent.didiglobal.com/",
+      "campus_url": "https://campus.didiglobal.com/",
+      "aliases": [
+        "didi",
+        "滴滴出行"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据分析",
+        "自动驾驶工程师",
+        "运营"
+      ],
+      "social": {
+        "wechat": "滴滴招聘",
+        "xiaohongshu": "滴滴招聘",
+        "douyin": "@滴滴招聘",
+        "bilibili": null,
+        "maimai": "滴滴内推"
+      }
+    },
+    "SHEIN": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "独角兽",
+      "careers_url": "https://shein.com/careers",
+      "campus_url": "https://shein.com/careers/campus-recruitment",
+      "aliases": [
+        "shein",
+        "希音"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "供应链",
+        "产品经理",
+        "运营",
+        "数据分析",
+        "算法工程师"
+      ],
+      "social": {
+        "wechat": "SHEIN招聘",
+        "xiaohongshu": "SHEIN招聘",
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "SHEIN内推"
+      }
+    },
+    "得物": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "独角兽",
+      "careers_url": "https://zhaopin.dewu.com/",
+      "campus_url": "https://zhaopin.dewu.com/campus",
+      "aliases": [
+        "dewu",
+        "毒"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "Android开发",
+        "iOS开发"
+      ],
+      "social": {
+        "wechat": "得物App招聘",
+        "xiaohongshu": "得物招聘",
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "得物内推"
+      }
+    },
+    "知乎": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "垂直名企",
+      "careers_url": "https://www.zhihu.com/careers",
+      "campus_url": "https://www.zhihu.com/careers/campus",
+      "aliases": [
+        "zhihu"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "数据分析",
+        "NLP工程师"
+      ],
+      "social": {
+        "wechat": "知乎招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "知乎内推"
+      }
+    },
+    "虎牙": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://hr.huya.com/",
+      "campus_url": "https://campus.huya.com/",
+      "aliases": [
+        "huya"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "运营",
+        "音视频开发",
+        "算法工程师",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "虎牙招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": "虎牙招聘",
+        "maimai": "虎牙内推"
+      }
+    },
+    "唯品会": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://recruitment.corp.vip.com/",
+      "campus_url": "https://campus.vip.com/",
+      "aliases": [
+        "vip",
+        "vipshop"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "算法工程师"
+      ],
+      "social": {
+        "wechat": "唯品会招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "唯品会内推"
+      }
+    },
+    "贝壳找房": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://ke.com/campus",
+      "campus_url": "https://ke.com/campus",
+      "aliases": [
+        "贝壳",
+        "beike",
+        "链家"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "产品经理",
+        "数据分析",
+        "算法工程师",
+        "运营"
+      ],
+      "social": {
+        "wechat": "贝壳招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "贝壳内推"
+      }
+    },
+    "阅文集团": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://www.yuewen.com/join",
+      "campus_url": "https://www.yuewen.com/join",
+      "aliases": [
+        "阅文",
+        "yuewen",
+        "起点"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "运营",
+        "算法工程师",
+        "NLP工程师",
+        "内容编辑"
+      ],
+      "social": {
+        "wechat": "阅文招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "阅文内推"
+      }
+    },
+    "顺丰科技": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "垂直名企",
+      "careers_url": "https://campus.sf-express.com/",
+      "campus_url": "https://campus.sf-express.com/",
+      "aliases": [
+        "顺丰",
+        "sftech"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据分析",
+        "物流系统开发",
+        "嵌入式开发"
+      ],
+      "social": {
+        "wechat": "顺丰科技招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "顺丰内推"
+      }
+    },
+    "微众银行": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": "腾讯系",
+      "type": "垂直名企",
+      "careers_url": "https://www.webank.com/join",
+      "campus_url": "https://www.webank.com/join",
+      "aliases": [
+        "webank",
+        "微众"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "风控工程师",
+        "产品经理",
+        "数据工程师",
+        "区块链工程师"
+      ],
+      "social": {
+        "wechat": "微众银行招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "微众内推"
+      }
+    },
+    "货拉拉": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "独角兽",
+      "careers_url": "https://www.huolala.cn/join",
+      "campus_url": "https://campus.huolala.cn/",
+      "aliases": [
+        "huolala",
+        "lalamove"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "数据分析",
+        "Android开发"
+      ],
+      "social": {
+        "wechat": "货拉拉招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "货拉拉内推"
+      }
+    },
+    "Keep": {
+      "tier": 3,
+      "tier_label": "📌 大厂·新锐",
+      "ecosystem": null,
+      "type": "独角兽",
+      "careers_url": "https://www.gotokeep.com/careers",
+      "campus_url": "https://campus.gotokeep.com/",
+      "aliases": [
+        "keep"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "Android开发",
+        "iOS开发",
+        "产品经理",
+        "算法工程师",
+        "运营"
+      ],
+      "social": {
+        "wechat": "Keep招聘",
+        "xiaohongshu": "Keep招聘",
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Keep内推"
+      }
+    },
+    "智谱AI": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.zhipuai.cn/aboutus#join",
+      "campus_url": "https://www.zhipuai.cn/aboutus#join",
+      "aliases": [
+        "zhipu",
+        "智谱",
+        "ChatGLM"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "AI研究员",
+        "NLP工程师",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "智谱招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": "智谱AI",
+        "maimai": "智谱内推"
+      }
+    },
+    "月之暗面": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.moonshot.cn/join",
+      "campus_url": "https://www.moonshot.cn/join",
+      "aliases": [
+        "moonshot",
+        "Kimi",
+        "kimi"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "AI研究员",
+        "NLP工程师",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "MoonshotAI招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "月之暗面内推"
+      }
+    },
+    "百川智能": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.baichuan-ai.com/home#join",
+      "campus_url": "https://www.baichuan-ai.com/home#join",
+      "aliases": [
+        "baichuan",
+        "百川"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "NLP工程师",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "百川智能招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "百川内推"
+      }
+    },
+    "MiniMax": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.minimaxi.com/about#join",
+      "campus_url": "https://www.minimaxi.com/about#join",
+      "aliases": [
+        "minimax",
+        "海螺AI",
+        "星野"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "AI研究员",
+        "Python开发",
+        "语音算法"
+      ],
+      "social": {
+        "wechat": "MiniMax招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "MiniMax内推"
+      }
+    },
+    "零一万物": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.lingyiwanwu.com/careers",
+      "campus_url": "https://www.lingyiwanwu.com/careers",
+      "aliases": [
+        "01.AI",
+        "零一",
+        "Yi"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "AI研究员",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "零一万物招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "零一万物内推"
+      }
+    },
+    "阶跃星辰": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.stepfun.com/careers",
+      "campus_url": "https://www.stepfun.com/careers",
+      "aliases": [
+        "stepfun",
+        "阶跃"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "前端开发",
+        "后端开发",
+        "产品经理",
+        "AI研究员",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "阶跃星辰招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "阶跃星辰内推"
+      }
+    },
+    "深势科技": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.dp.tech/careers",
+      "campus_url": "https://www.dp.tech/careers",
+      "aliases": [
+        "dptech",
+        "深势"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "Python开发",
+        "前端开发",
+        "AI研究员",
+        "计算化学",
+        "分子动力学",
+        "产品经理"
+      ],
+      "social": {
+        "wechat": "深势科技招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "深势科技内推"
+      }
+    },
+    "文远知行": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.weride.ai/careers",
+      "campus_url": "https://www.weride.ai/careers",
+      "aliases": [
+        "weride",
+        "文远"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "前端开发",
+        "自动驾驶工程师",
+        "嵌入式开发",
+        "测试开发",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "文远知行招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "文远知行内推"
+      }
+    },
+    "Momenta": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.momenta.cn/careers",
+      "campus_url": "https://www.momenta.cn/careers",
+      "aliases": [
+        "momenta",
+        "魔门塔"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "前端开发",
+        "自动驾驶工程师",
+        "嵌入式开发",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "Momenta招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Momenta内推"
+      }
+    },
+    "地平线": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://wecruit.hotjob.cn/SU62e2f2b72f9d24066ad095dc/pb/social.html",
+      "campus_url": "https://wecruit.hotjob.cn/SU62e2f2b72f9d24066ad095dc/pb/school.html",
+      "aliases": [
+        "horizon",
+        "地平线机器人"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "嵌入式开发",
+        "芯片设计",
+        "自动驾驶工程师",
+        "前端开发",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "地平线招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "地平线内推"
+      }
+    },
+    "摩尔线程": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.mthreads.com/careers",
+      "campus_url": "https://www.mthreads.com/careers",
+      "aliases": [
+        "mthreads",
+        "摩尔"
+      ],
+      "common_roles": [
+        "GPU工程师",
+        "C++开发",
+        "算法工程师",
+        "芯片设计",
+        "驱动开发",
+        "测试开发",
+        "前端开发"
+      ],
+      "social": {
+        "wechat": "摩尔线程招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "摩尔线程内推"
+      }
+    },
+    "银河航天": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.galaxyspace.cn/recruit",
+      "campus_url": "https://www.galaxyspace.cn/recruit",
+      "aliases": [
+        "galaxyspace",
+        "银河"
+      ],
+      "common_roles": [
+        "嵌入式开发",
+        "通信工程师",
+        "前端开发",
+        "Java开发",
+        "硬件工程师",
+        "测试开发",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "银河航天招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": null
+      }
+    },
+    "Rokid": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.rokid.com/careers",
+      "campus_url": "https://www.rokid.com/careers",
+      "aliases": [
+        "rokid"
+      ],
+      "common_roles": [
+        "Android开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "嵌入式开发",
+        "AR/VR工程师",
+        "C++开发"
+      ],
+      "social": {
+        "wechat": "Rokid招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Rokid内推"
+      }
+    },
+    "PingCAP": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://careers.pingcap.com/",
+      "campus_url": "https://careers.pingcap.com/",
+      "aliases": [
+        "pingcap",
+        "TiDB"
+      ],
+      "common_roles": [
+        "数据库开发",
+        "Go开发",
+        "前端开发",
+        "技术布道师",
+        "测试开发",
+        "产品经理",
+        "Rust开发"
+      ],
+      "social": {
+        "wechat": "PingCAP招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "PingCAP内推"
+      }
+    },
+    "蓝箭航天": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.landspace.com/join",
+      "campus_url": "https://www.landspace.com/join",
+      "aliases": [
+        "landspace",
+        "蓝箭"
+      ],
+      "common_roles": [
+        "嵌入式开发",
+        "C++开发",
+        "硬件工程师",
+        "前端开发",
+        "测试开发",
+        "仿真工程师",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "蓝箭航天招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": null
+      }
+    },
+    "旷视科技": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.megvii.com/careers",
+      "campus_url": "https://campus.megvii.com/",
+      "aliases": [
+        "megvii",
+        "旷视",
+        "face++"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "前端开发",
+        "产品经理",
+        "计算机视觉工程师",
+        "嵌入式开发",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "旷视招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "旷视内推"
+      }
+    },
+    "云从科技": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.cloudwalk.com/careers",
+      "campus_url": "https://www.cloudwalk.com/careers",
+      "aliases": [
+        "cloudwalk",
+        "云从"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "前端开发",
+        "产品经理",
+        "计算机视觉工程师",
+        "Java开发",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "云从科技招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "云从内推"
+      }
+    },
+    "第四范式": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.4paradigm.com/careers",
+      "campus_url": "https://www.4paradigm.com/careers",
+      "aliases": [
+        "4paradigm",
+        "第四范式"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "Java开发",
+        "前端开发",
+        "产品经理",
+        "数据工程师",
+        "AI平台开发",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "第四范式招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "第四范式内推"
+      }
+    },
+    "特斯联": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.tslsmart.com/join",
+      "campus_url": "https://www.tslsmart.com/join",
+      "aliases": [
+        "termius",
+        "特斯联"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "IoT工程师",
+        "嵌入式开发",
+        "产品经理",
+        "Python开发"
+      ],
+      "social": {
+        "wechat": "特斯联招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "特斯联内推"
+      }
+    },
+    "猿辅导": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.yuanfudao.com/campus",
+      "campus_url": "https://www.yuanfudao.com/campus",
+      "aliases": [
+        "yuanfudao",
+        "猿辅导",
+        "斑马"
+      ],
+      "common_roles": [
+        "前端开发",
+        "后端开发",
+        "算法工程师",
+        "产品经理",
+        "运营",
+        "数据分析",
+        "Android开发"
+      ],
+      "social": {
+        "wechat": "猿辅导招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "猿辅导内推"
+      }
+    },
+    "思必驰": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.aispeech.com/careers",
+      "campus_url": "https://www.aispeech.com/careers",
+      "aliases": [
+        "aispeech",
+        "思必驰"
+      ],
+      "common_roles": [
+        "算法工程师",
+        "C++开发",
+        "前端开发",
+        "语音算法",
+        "NLP工程师",
+        "嵌入式开发",
+        "产品经理"
+      ],
+      "social": {
+        "wechat": "思必驰招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "思必驰内推"
+      }
+    },
+    "宇树科技": {
+      "tier": 4,
+      "tier_label": "🚀 知名初创",
+      "ecosystem": null,
+      "type": "初创",
+      "careers_url": "https://www.unitree.com/join",
+      "campus_url": "https://www.unitree.com/join",
+      "aliases": [
+        "unitree",
+        "宇树"
+      ],
+      "common_roles": [
+        "嵌入式开发",
+        "C++开发",
+        "算法工程师",
+        "硬件工程师",
+        "机械设计",
+        "前端开发",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "宇树科技招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": "宇树科技",
+        "maimai": null
+      }
+    },
+    "Google": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://careers.google.com/",
+      "campus_url": "https://careers.google.com/students/",
+      "aliases": [
+        "谷歌",
+        "google"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据科学家",
+        "AI研究员",
+        "Cloud工程师",
+        "Android开发"
+      ],
+      "social": {
+        "wechat": null,
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Google内推"
+      }
+    },
+    "Microsoft": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://careers.microsoft.com/",
+      "campus_url": "https://careers.microsoft.com/students/",
+      "aliases": [
+        "微软",
+        "microsoft"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据科学家",
+        "AI研究员",
+        "Cloud工程师"
+      ],
+      "social": {
+        "wechat": "微软招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "微软内推"
+      }
+    },
+    "Amazon": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://www.amazon.jobs/",
+      "campus_url": "https://www.amazon.jobs/en/teams/student-programs",
+      "aliases": [
+        "亚马逊",
+        "amazon",
+        "aws"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "云计算工程师",
+        "数据科学家"
+      ],
+      "social": {
+        "wechat": null,
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Amazon内推"
+      }
+    },
+    "Apple": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://www.apple.com/careers/",
+      "campus_url": "https://www.apple.com/careers/cn/students.html",
+      "aliases": [
+        "苹果",
+        "apple"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "硬件工程师",
+        "iOS开发",
+        "产品设计",
+        "供应链",
+        "算法工程师"
+      ],
+      "social": {
+        "wechat": null,
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Apple内推"
+      }
+    },
+    "NVIDIA": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "campus_url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+      "aliases": [
+        "英伟达",
+        "nvidia"
+      ],
+      "common_roles": [
+        "GPU工程师",
+        "C++开发",
+        "算法工程师",
+        "AI工程师",
+        "芯片设计",
+        "深度学习工程师",
+        "软件工程师"
+      ],
+      "social": {
+        "wechat": "NVIDIA招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "NVIDIA内推"
+      }
+    },
+    "Meta": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://www.metacareers.com/",
+      "campus_url": "https://www.metacareers.com/careerprograms/students",
+      "aliases": [
+        "meta",
+        "facebook"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "AI研究员",
+        "数据科学家",
+        "VR/AR工程师"
+      ],
+      "social": {
+        "wechat": null,
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": null
+      }
+    },
+    "Netflix": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://jobs.netflix.com/",
+      "campus_url": "https://jobs.netflix.com/",
+      "aliases": [
+        "netflix",
+        "网飞"
+      ],
+      "common_roles": [
+        "软件工程师",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据科学家"
+      ],
+      "social": {
+        "wechat": null,
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": null
+      }
+    },
+    "Shopee": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": "腾讯系",
+      "type": "外企",
+      "careers_url": "https://careers.shopee.cn/",
+      "campus_url": "https://careers.shopee.cn/campus",
+      "aliases": [
+        "shopee",
+        "虾皮"
+      ],
+      "common_roles": [
+        "Java开发",
+        "前端开发",
+        "算法工程师",
+        "产品经理",
+        "数据分析",
+        "运营",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "Shopee招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Shopee内推"
+      }
+    },
+    "Zoom": {
+      "tier": 9,
+      "tier_label": "🌍 国际大厂",
+      "ecosystem": null,
+      "type": "外企",
+      "careers_url": "https://careers.zoom.us/",
+      "campus_url": "https://careers.zoom.us/",
+      "aliases": [
+        "zoom"
+      ],
+      "common_roles": [
+        "C++开发",
+        "前端开发",
+        "音视频开发",
+        "算法工程师",
+        "产品经理",
+        "测试开发"
+      ],
+      "social": {
+        "wechat": "Zoom招聘",
+        "xiaohongshu": null,
+        "douyin": null,
+        "bilibili": null,
+        "maimai": "Zoom内推"
+      }
+    }
+  }
+}

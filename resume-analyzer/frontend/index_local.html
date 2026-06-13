@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OfferForge · 铸职工坊 — 智能简历分析与岗位推荐</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-orb orb-4"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+            <path d="M10 20l5-7 4 5 7-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="28" cy="8" r="2" fill="#fbbf24"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Offer<span class="logo-accent">Forge</span></span>
+        <span class="logo-sub">铸职工坊</span>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="resume">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          简历创建完善
+        </button>
+        <button class="nav-tab" data-tab="jobs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          岗位推荐
+        </button>
+      </nav>
+      <div class="header-status" id="headerStatus">
+        <div class="status-dot"></div>
+        <span>就绪</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- ==================== TAB 1: Resume Section ==================== -->
+    <section class="tab-content active" id="tab-resume">
+      <div class="section-container">
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="upload">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            上传简历分析
+          </button>
+          <button class="mode-btn" data-mode="generate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            AI生成简历
+          </button>
+        </div>
+
+        <!-- Upload Mode -->
+        <div class="mode-panel active" id="panel-upload">
+          <div class="upload-card glass-card">
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+              <div class="upload-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M12 18v-6"/>
+                  <path d="M9 15l3-3 3 3"/>
+                </svg>
+              </div>
+              <h3>拖拽或点击上传简历</h3>
+              <p>支持 PDF、Word 格式，文件大小不超过 10MB</p>
+              <button class="btn-primary" id="btnSelectFile">选择文件</button>
+            </div>
+            <div class="upload-progress" id="uploadProgress" style="display:none;">
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+              <p id="progressText">正在分析简历...</p>
+            </div>
+            <div class="file-info" id="fileInfo" style="display:none;">
+              <div class="file-info-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="file-info-details">
+                <span id="fileName"></span>
+                <span id="fileSize"></span>
+              </div>
+              <button class="btn-icon" id="btnRemoveFile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Results -->
+          <div class="analysis-results" id="analysisResults" style="display:none;">
+            <!-- Score Card -->
+            <div class="score-card glass-card" id="scoreCard">
+              <div class="score-circle">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                  <circle id="scoreCircle" cx="60" cy="60" r="54" fill="none" stroke="url(#scoreGrad)" stroke-width="6"
+                    stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="score-value"><span id="scoreNumber">0</span><small>分</small></div>
+              </div>
+              <div class="score-details">
+                <h3>简历综合评分</h3>
+                <p id="scoreOverall"></p>
+              </div>
+            </div>
+
+            <!-- Detail Cards -->
+            <div class="detail-grid" id="detailGrid"></div>
+
+            <!-- Rewrite Examples -->
+            <div class="rewrite-section glass-card" id="rewriteSection" style="display:none;">
+              <h3>📝 具体修改示例</h3>
+              <div id="rewriteExamples"></div>
+            </div>
+
+            <!-- Recommend Jobs Button -->
+            <div class="job-recommend-action" id="uploadRecommendAction" style="display:none;">
+              <button class="btn-recommend-jobs" id="btnRecommendFromUpload">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                根据此简历推荐岗位
+              </button>
+              <p class="action-hint">点击后将自动跳转到岗位推荐区，基于当前简历内容智能匹配</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Mode -->
+        <div class="mode-panel" id="panel-generate">
+          <!-- Step 1: Career Direction -->
+          <div class="generate-step active" id="genStep1">
+            <div class="glass-card">
+              <h2 class="step-title">第一步：选择职业方向</h2>
+              <p class="step-desc">选择您感兴趣的职业方向，AI 将为您生成针对性问题</p>
+              <div class="career-tags" id="careerTags">
+                <button class="career-tag" data-career="前端开发工程师">前端开发工程师</button>
+                <button class="career-tag" data-career="后端开发工程师">后端开发工程师</button>
+                <button class="career-tag" data-career="全栈开发工程师">全栈开发工程师</button>
+                <button class="career-tag" data-career="数据分析师">数据分析师</button>
+                <button class="career-tag" data-career="产品经理">产品经理</button>
+                <button class="career-tag" data-career="UI/UX设计师">UI/UX 设计师</button>
+                <button class="career-tag" data-career="算法工程师">算法工程师</button>
+                <button class="career-tag" data-career="测试工程师">测试工程师</button>
+                <button class="career-tag" data-career="运维工程师">运维工程师</button>
+                <button class="career-tag" data-career="市场营销">市场营销</button>
+                <button class="career-tag" data-career="运营专员">运营专员</button>
+                <button class="career-tag" data-career="人力资源">人力资源</button>
+              </div>
+              <div class="custom-career">
+                <input type="text" id="customCareer" placeholder="或输入自定义职业方向..." class="input-field">
+                <button class="btn-primary" id="btnStartQuestions">开始生成问题</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Answer Questions -->
+          <div class="generate-step" id="genStep2">
+            <div class="glass-card">
+              <div class="step-header">
+                <h2 class="step-title">第二步：回答以下问题</h2>
+                <p class="step-desc">请尽可能详细地回答，越具体生成的简历质量越高</p>
+              </div>
+              <div class="questions-list" id="questionsList"></div>
+              <div class="step-actions">
+                <button class="btn-secondary" id="btnBackToStep1">返回上一步</button>
+                <button class="btn-primary" id="btnGenerateResume">✨ 生成简历</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Generated Resume -->
+          <div class="generate-step" id="genStep3">
+            <div class="glass-card">
+              <div class="step-header">
+                <h2 class="step-title">✅ 简历生成完成</h2>
+                <div class="step-header-actions">
+                  <button class="btn-secondary" id="btnRegenerate">重新生成</button>
+                  <button class="btn-primary" id="btnCopyResume">📋 复制简历</button>
+                </div>
+              </div>
+              <div class="generated-resume" id="generatedResume"></div>
+              <div class="job-recommend-action" id="generateRecommendAction">
+                <button class="btn-recommend-jobs" id="btnRecommendFromGenerate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  根据此简历推荐岗位
+                </button>
+                <p class="action-hint">点击后将自动跳转到岗位推荐区，基于当前简历内容智能匹配</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: Jobs Section ==================== -->
+    <section class="tab-content" id="tab-jobs">
+      <div class="section-container">
+        <!-- Job Search Input -->
+        <div class="glass-card job-search-card">
+          <h2 class="step-title">智能岗位推荐</h2>
+          <p class="step-desc">基于您的简历内容或职业意向，AI 为您精准匹配岗位</p>
+          <div class="job-search-inputs">
+            <div class="input-group">
+              <label>职业意向 / 技能关键词</label>
+              <input type="text" id="jobSearchInput" class="input-field" placeholder="例如：前端开发 React TypeScript 校招">
+            </div>
+            <div class="input-group">
+              <label>或粘贴简历内容（自动分析）</label>
+              <textarea id="jobResumeInput" class="input-field input-textarea" placeholder="粘贴您的简历内容，AI将自动分析并推荐岗位..." rows="4"></textarea>
+            </div>
+            <button class="btn-primary btn-large" id="btnSearchJobs">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              开始推荐
+            </button>
+          </div>
+        </div>
+
+        <!-- Job Results -->
+        <div class="job-results" id="jobResults" style="display:none;">
+          <!-- Filter Chips -->
+          <div class="filter-bar" id="filterBar">
+            <span class="filter-label">筛选公司类型：</span>
+            <button class="filter-chip active" data-filter="all">全部</button>
+            <button class="filter-chip" data-filter="大厂">🔥 大厂</button>
+            <button class="filter-chip" data-filter="独角兽">🦄 独角兽</button>
+            <button class="filter-chip" data-filter="垂直名企">🏗️ 垂直名企</button>
+            <button class="filter-chip" data-filter="外企">🌍 外企</button>
+            <button class="filter-chip" data-filter="国企">🏛️ 国企</button>
+            <button class="filter-chip" data-filter="初创">🚀 初创</button>
+          </div>
+          <div class="job-summary glass-card" id="jobSummary"></div>
+          <div class="job-grid" id="jobGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p id="loadingText">正在处理中...</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Powered by <strong>DeepSeek AI</strong> · OfferForge 铸职工坊 · 为你的每一份 Offer 锻造可能</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
